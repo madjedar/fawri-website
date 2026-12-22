@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fawri — Instant Desktop Assistant for Windows</title>
+  <link rel="icon" href="/static/assets/fawri.ico" />
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="silver-wave silver-wave-a" aria-hidden="true"></div>
+  <div class="silver-wave silver-wave-b" aria-hidden="true"></div>
+  <div class="cursor-light" aria-hidden="true"></div>
+
+  <div class="page">
+    <div class="nav-wrap">
+      <nav class="navbar">
+        <a class="brand" href="#top">
+          <img src="/static/assets/fawri_logo.png" alt="Fawri" />
+          <span>Fawri</span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link" href="#features" data-i18n="nav_features">Features</a>
+          <a class="nav-link" href="#versions" data-i18n="nav_versions">Versions</a>
+          <a class="nav-link" href="#install" data-i18n="nav_install">Install</a>
+        </div>
+        <div class="nav-actions">
+          <button id="lang-btn" class="btn sm" type="button">عربي</button>
+          <button id="manage-btn" class="btn sm" type="button" data-i18n="nav_manage">Manage</button>
+          <a id="nav-dl-btn" class="btn primary sm" href="#versions" data-i18n="nav_download">Download</a>
+        </div>
+      </nav>
+    </div>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-badge">
+          <span class="dot-ice"></span>
+          <span id="hero-badge-text" data-i18n="hero_badge">Windows 10 / 11 · Arabic &amp; English</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero_title">Say it. Done.</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Fawri lives above every app on your Windows desktop — turning your voice or text directly into real file, app, document, and system actions at a fraction of the cost.
+        </p>
+        <div class="hero-cta">
+          <a id="hero-dl-btn" class="btn primary lg" href="/api/download/latest">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="hero-dl-label">Download Fawri</span>
+          </a>
+          <a class="btn lg" href="#versions" data-i18n="hero_versions">All Versions</a>
+        </div>
+        <div id="hero-meta" class="hero-meta"></div>
+
+        <!-- Live Interactive 3D Mini-Build of the Fawri Floating Bar -->
+        <div class="stage-3d">
+          <div class="prism-ring prism-ring-1" aria-hidden="true"></div>
+          <div class="prism-ring prism-ring-2" aria-hidden="true"></div>
+          <div class="mini-bar-card tilt-3d">
+            <div class="mini-bar">
+              <img src="/static/assets/fawri_logo.png" alt="Fawri" />
+              <span class="dot-ice"></span>
+              <span id="mini-bar-text" class="mini-bar-text" data-i18n="mini_placeholder">Try a live command below…</span>
+              <button class="btn primary sm" id="mini-run-btn" type="button" data-i18n="mini_send">Run</button>
+            </div>
+            <div class="mini-samples">
+              <button class="sample-btn active" type="button" data-demo="battery" data-i18n="demo_battery">Battery &amp; Wi-Fi</button>
+              <button class="sample-btn" type="button" data-demo="organize" data-i18n="demo_organize">Organize Downloads</button>
+              <button class="sample-btn" type="button" data-demo="uninstall" data-i18n="demo_uninstall">Uninstall an App</button>
+              <button class="sample-btn" type="button" data-demo="voice" data-i18n="demo_voice">Live Voice</button>
+            </div>
+            <div id="mini-output" class="mini-output" dir="auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="feat_heading">Built for real desktop speed</h2>
+          <p class="section-sub" data-i18n="feat_sub">Everything runs cleanly beside your workflow with zero browser clutter.</p>
+        </div>
+        <div class="features-grid">
+          <article class="glass-card feature-card tilt-3d reveal">
+            <span class="feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="8" rx="4"/><line x1="7" y1="12" x2="14" y2="12"/></svg></span>
+            <h3 data-i18n="f1_t">Always-Ready Floating Bar</h3>
+            <p data-i18n="f1_d">Stays pinned above every app via Alt+Space and expands in one click into a clean pearl-glass desktop window.</p>
+          </article>
+          <article class="glass-card feature-card tilt-3d reveal">
+            <span class="feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/></svg></span>
+            <h3 data-i18n="f2_t">Live Voice Mode</h3>
+            <p data-i18n="f2_d">Speak in Arabic or English with push-to-talk or hands-free Live listening that filters silence and executes directly.</p>
+          </article>
+          <article class="glass-card feature-card tilt-3d reveal">
+            <span class="feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+            <h3 data-i18n="f3_t">In-App Screen Control</h3>
+            <p data-i18n="f3_d">Understands your screen so it can click, type, and work directly inside your desktop applications.</p>
+          </article>
+          <article class="glass-card feature-card tilt-3d reveal">
+            <span class="feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <h3 data-i18n="f4_t">Documents &amp; Local Search</h3>
+            <p data-i18n="f4_d">Read and create PDF, Word, and Excel files with full right-to-left Arabic support plus instant local folder search.</p>
+          </article>
+          <article class="glass-card feature-card tilt-3d reveal">
+            <span class="feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <h3 data-i18n="f5_t">39 Native Windows Actions</h3>
+            <p data-i18n="f5_d">Manage files, check battery, Wi-Fi, brightness, and RAM, schedule tasks, list apps, and launch official uninstallers.</p>
+          </article>
+          <article class="glass-card feature-card tilt-3d reveal">
+            <span class="feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <h3 data-i18n="f6_t">Built-In Safety Net</h3>
+            <p data-i18n="f6_d">Deletes move safely to Recycle Bin, file edits create automatic backups for one-click Undo, and history clears anytime.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="versions" class="section container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="ver_heading">Releases &amp; Downloads</h2>
+          <p class="section-sub" data-i18n="ver_sub">Pick any published version, verify its SHA-256 checksum, and download directly.</p>
+        </div>
+        <div id="releases-list" class="releases-list reveal"></div>
+      </section>
+
+      <section id="install" class="section container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="inst_heading">Up and running in 3 steps</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="glass-card step-card tilt-3d reveal">
+            <span class="step-num">1</span>
+            <h3 data-i18n="s1_t">Download &amp; Extract</h3>
+            <p data-i18n="s1_d">Grab the latest Windows package above and extract it into any folder you prefer.</p>
+          </div>
+          <div class="glass-card step-card tilt-3d reveal">
+            <span class="step-num">2</span>
+            <h3 data-i18n="s2_t">Run Setup Once</h3>
+            <p data-i18n="s2_d">Double-click <code>setup.bat</code> to install dependencies, create <code>.env</code>, and add the Desktop shortcut.</p>
+          </div>
+          <div class="glass-card step-card tilt-3d reveal">
+            <span class="step-num">3</span>
+            <h3 data-i18n="s3_t">Launch with Alt+Space</h3>
+            <p data-i18n="s3_d">Open Fawri from your Desktop or press <code>Alt+Space</code> anytime to talk or type.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <img src="/static/assets/fawri_logo.png" alt="Fawri" />
+          <span>Fawri</span>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <a class="nav-link" href="https://github.com/madjedar/fawri" target="_blank" rel="noopener">GitHub</a>
+          <a class="nav-link" href="#versions" data-i18n="nav_versions">Versions</a>
+        </div>
+        <span data-i18n="foot_note">Windows 10 / 11 · Bilingual EN / AR</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Version Admin Modal -->
+  <div id="admin-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="modal-head">
+        <h2 id="admin-title" data-i18n="adm_title">Manage Releases</h2>
+        <button id="admin-close" class="btn sm" type="button">×</button>
+      </div>
+      <div id="admin-token-row" class="field" hidden>
+        <label for="adm-token">Admin Token (X-Admin-Token)</label>
+        <input id="adm-token" type="password" placeholder="Required because FAWRI_ADMIN_TOKEN is set" />
+      </div>
+      <form id="release-form" class="form-grid">
+        <div class="field">
+          <label for="adm-ver">Version</label>
+          <input id="adm-ver" type="text" placeholder="0.2.0" required />
+        </div>
+        <div class="field">
+          <label for="adm-channel">Channel</label>
+          <select id="adm-channel">
+            <option value="stable">stable</option>
+            <option value="beta">beta</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="adm-ext">External Download URL (optional — GitHub Release link)</label>
+          <input id="adm-ext" type="url" placeholder="https://github.com/madjedar/fawri/releases/download/..." />
+        </div>
+        <div class="field full">
+          <label for="adm-file">OR Upload Package File (.zip / .exe)</label>
+          <input id="adm-file" type="file" accept=".zip,.exe,.msi" />
+        </div>
+        <div class="field full">
+          <label for="adm-notes-en">Release Notes (English)</label>
+          <textarea id="adm-notes-en" placeholder="- Added new feature..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="adm-notes-ar">ملاحظات الإصدار (العربية)</label>
+          <textarea id="adm-notes-ar" dir="rtl" placeholder="- ميزة جديدة..."></textarea>
+        </div>
+        <div class="field full" style="flex-direction:row;align-items:center;justify-content:space-between;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="adm-latest" type="checkbox" checked />
+            <span>Set as Latest Release</span>
+          </label>
+          <button class="btn primary" type="submit">Publish Version</button>
+        </div>
+      </form>
+      <div id="admin-existing" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+  <script src="/static/scene.js?v=4"></script>
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>

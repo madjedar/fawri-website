@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: fawri-website
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: FAWRI_ENV
+        value: production
+      - key: FAWRI_ADMIN_TOKEN
+        generateValue: true
+      - key: FAWRI_DATA_DIR
+        value: /var/data/fawri/data
+      - key: FAWRI_RELEASES_DIR
+        value: /var/data/fawri/releases
+    disk:
+      name: fawri-storage
+      mountPath: /var/data/fawri
+      sizeGB: 1
