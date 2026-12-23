@@ -35,11 +35,11 @@ const I18N = {
     ver_sub: "Pick any published version, verify its SHA-256 checksum, and download directly.",
     inst_heading: "Up and running in 3 steps",
     s1_t: "Download Installer",
-    s1_d: "Grab <code>Fawri-Setup-v0.1.0.exe</code> above — a real standalone Windows app, no Python needed.",
+    s1_d: "Grab <code>Fawri-Setup-v0.2.0.exe</code> above — a real standalone Windows app, no Python needed.",
     s2_t: "Install in One Click",
     s2_d: "Run the installer to add Fawri to your Desktop, Start Menu, and Windows Apps with a clean uninstaller.",
-    s3_t: "Launch with Alt+Space",
-    s3_d: "Open Fawri or press <code>Alt+Space</code> anytime, add your key in Settings, and talk or type.",
+    s3_t: "Activate &amp; Press Alt+Space",
+    s3_d: "Click <strong>Beta</strong>, enter your invite code &amp; email, and press <code>Alt+Space</code> anytime — zero setup files.",
     foot_note: "Windows 10 / 11 · Bilingual EN / AR",
     adm_title: "Manage Releases",
     lang_toggle: "عربي",
@@ -49,6 +49,11 @@ const I18N = {
     release_lbl: "release(s)",
     no_releases: "No releases published yet.",
     copy_ok: "SHA-256 copied to clipboard.",
+    beta_title: "Join the Pro Waitlist & Beta",
+    beta_sub: "Request a free beta invite code (20 commands/day) or reserve early access to Fawri Pro.",
+    beta_cta: "Join Waitlist",
+    beta_ok: "You're on the list! We'll reach out with your invite code or Pro launch.",
+    beta_dup: "You're already on the waitlist — we've got your email!",
   },
   ar: {
     page_title: "Fawri — مساعد سطح المكتب الفوري لنظام Windows",
@@ -86,11 +91,11 @@ const I18N = {
     ver_sub: "اختر أي إصدار منشور، تحقّق من بصمة SHA-256، وحمّله مباشرةً.",
     inst_heading: "جاهز للعمل في 3 خطوات",
     s1_t: "حمّل المُثبّت الرسمي",
-    s1_d: "نزّل ملف <code>Fawri-Setup-v0.1.0.exe</code> أعلاه — تطبيق Windows مستقل بدون الحاجة لتثبيت Python.",
+    s1_d: "نزّل ملف <code>Fawri-Setup-v0.2.0.exe</code> أعلاه — تطبيق Windows مستقل بدون الحاجة لتثبيت Python.",
     s2_t: "تثبيت بنقرة واحدة",
     s2_d: "شغّل المُثبّت ليضيف Fawri لسطح المكتب وقائمة ابدأ وبرامج Windows مع أداة إزالة رسمية.",
-    s3_t: "ابدأ عبر Alt+Space",
-    s3_d: "افتح Fawri أو اضغط <code>Alt+Space</code> في أي لحظة، أضف مفتاحك في الإعدادات وابدأ مباشرة.",
+    s3_t: "فعّل وابدأ عبر Alt+Space",
+    s3_d: "اضغط زر <strong>Beta</strong>، أدخل كود الدعوة وإيميلك، واضغط <code>Alt+Space</code> في أي وقت بدون أي ملفات إعداد.",
     foot_note: "Windows 10 / 11 · عربي وإنجليزي",
     adm_title: "إدارة الإصدارات",
     lang_toggle: "EN",
@@ -100,6 +105,11 @@ const I18N = {
     release_lbl: "إصدار",
     no_releases: "لا توجد إصدارات منشورة بعد.",
     copy_ok: "تم نسخ بصمة SHA-256.",
+    beta_title: "انضم إلى قائمة الانتظار والتجربة المجانية",
+    beta_sub: "اطلب كود تجربة مجانية (20 أمراً يومياً) أو احجز مقعدك المبكر في باقة Fawri Pro.",
+    beta_cta: "انضم للقائمة",
+    beta_ok: "تم تسجيلك بنجاح! سنتواصل معك بكود الدعوة أو عند إطلاق باقة Pro.",
+    beta_dup: "بريدك مسجّل مسبقاً في قائمة الانتظار!",
   },
 };
 
@@ -353,5 +363,29 @@ document.getElementById("release-form").addEventListener("submit", async (e) => 
   e.target.reset();
   loadData();
 });
+
+const wlForm = document.getElementById("waitlist-form");
+if (wlForm) {
+  wlForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const emailEl = document.getElementById("wl-email");
+    const msgEl = document.getElementById("wl-msg");
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: emailEl.value.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || "Request failed.");
+      msgEl.hidden = false;
+      msgEl.textContent = data.entry && data.entry.already_joined ? I18N[lang].beta_dup : I18N[lang].beta_ok;
+      emailEl.value = "";
+      toast(msgEl.textContent);
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+}
 
 applyLang();

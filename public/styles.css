@@ -776,6 +776,49 @@ html[dir="rtl"] .hero-meta {
   color: var(--ink);
 }
 
+/* ---------- Beta Waitlist Card ---------- */
+.beta-card {
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.beta-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(520px, 100%);
+}
+
+.beta-form input {
+  flex: 1;
+  min-width: 220px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 13px;
+  border: 1px solid var(--border-lo);
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.beta-form input:focus {
+  outline: none;
+  border-color: var(--ice-deep);
+  box-shadow: var(--ice-glow);
+}
+
+.beta-msg {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0e5966;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   margin-top: 32px;

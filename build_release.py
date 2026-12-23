@@ -12,7 +12,7 @@ from pathlib import Path
 from server import DB_PATH, RELEASES_DIR, ReleaseStore
 
 FAWRI_SRC = Path(os.environ.get("FAWRI_SRC_DIR") or (Path(__file__).resolve().parent.parent / "local-agent"))
-VERSION = os.environ.get("FAWRI_VERSION", "0.1.0")
+VERSION = os.environ.get("FAWRI_VERSION", "0.2.0")
 INSTALLER_NAME = f"Fawri-Setup-v{VERSION}.exe"
 
 
@@ -48,20 +48,18 @@ def build_and_register(*, rebuild: bool = False) -> None:
         size_bytes=len(raw),
         sha256=sha256,
         notes_en=(
-            "Standalone Windows Installer (no Python required):\n"
-            "- One-click installer adds Desktop, Start Menu & Windows Add/Remove Programs entries\n"
-            "- Always-on floating quick bar (Alt+Space) pinned above every app\n"
-            "- Frosted pearl-silver glass desktop app with 3D interactive lighting\n"
-            "- Push-to-talk & hands-free Live Voice mode (Arabic + English)\n"
-            "- 39 native Windows tools: files, docs (PDF/Word/Excel RTL), uninstallers, battery/Wi-Fi/brightness diagnostics, and screen-aware in-app control"
+            "Fawri v0.2.0 — Standalone Windows Installer + Cloud Beta:\n"
+            "- New built-in Beta activation modal (invite code + email, no .env file needed)\n"
+            "- Live daily quota badge (20 commands/day + 2 screenshot checks/day) with unlimited local fast actions\n"
+            "- Clean Pro Waitlist prompt when the daily beta quota finishes\n"
+            "- Always-on floating quick bar (Alt+Space), Live Voice mode (AR/EN), and 39 native Windows tools"
         ),
         notes_ar=(
-            "مُثبّت Windows مستقل وجاهز (لا يحتاج لتثبيت Python):\n"
-            "- تثبيت بنقرة واحدة مع اختصار سطح المكتب وقائمة ابدأ وأداة إزالة رسمية في Windows\n"
-            "- شريط عائم سريع ومثبّت دائماً فوق جميع التطبيقات (Alt+Space)\n"
-            "- واجهة سطح مكتب زجاجية فضية بحركة ثلاثية الأبعاد وإضاءة تفاعلية\n"
-            "- تفاعل صوتي مباشر (زر الميكروفون + وضع Live المستمر) بالعربية والإنجليزية\n"
-            "- 39 أداة محلية: الملفات، المستندات (PDF/Word/Excel عربي)، إلغاء تثبيت البرامج، البطارية والشبكة والسطوع، والتحكم داخل التطبيقات"
+            "إصدار Fawri v0.2.0 — مُثبّت Windows مستقل + التجربة السحابية:\n"
+            "- نافذة تفعيل مدمجة للتجربة المجانية (كود الدعوة + الإيميل بدون الحاجة لملف .env)\n"
+            "- عدّاد مباشر للحصة اليومية (20 أمراً + 2 لقطة شاشة يومياً) مع استمرار الأوامر المحلية بلا حدود\n"
+            "- بطاقة قائمة الانتظار لباقة Pro عند انتهاء الحصة اليومية\n"
+            "- الشريط العائم المثبّت دائماً (Alt+Space)، الصوت المباشر (عربي/إنجليزي)، و39 أداة محلية للنظام"
         ),
         release_date=date.today().isoformat(),
         is_latest=True,

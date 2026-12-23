@@ -133,7 +133,7 @@
           <div class="glass-card step-card tilt-3d reveal">
             <span class="step-num">1</span>
             <h3 data-i18n="s1_t">Download Installer</h3>
-            <p data-i18n="s1_d">Grab <code>Fawri-Setup-v0.1.0.exe</code> above — a real standalone Windows app, no Python needed.</p>
+            <p data-i18n="s1_d">Grab <code>Fawri-Setup-v0.2.0.exe</code> above — a real standalone Windows app, no Python needed.</p>
           </div>
           <div class="glass-card step-card tilt-3d reveal">
             <span class="step-num">2</span>
@@ -142,9 +142,22 @@
           </div>
           <div class="glass-card step-card tilt-3d reveal">
             <span class="step-num">3</span>
-            <h3 data-i18n="s3_t">Launch with Alt+Space</h3>
-            <p data-i18n="s3_d">Open Fawri or press <code>Alt+Space</code> anytime, add your key in Settings, and talk or type.</p>
+            <h3 data-i18n="s3_t">Activate &amp; Press Alt+Space</h3>
+            <p data-i18n="s3_d">Click <strong>Beta</strong>, enter your invite code &amp; email, and press <code>Alt+Space</code> anytime — zero setup files.</p>
           </div>
+        </div>
+      </section>
+      <section id="beta" class="section container">
+        <div class="glass-card beta-card tilt-3d reveal">
+          <div class="beta-copy">
+            <h2 class="section-title" data-i18n="beta_title">Join the Pro Waitlist &amp; Beta</h2>
+            <p class="section-sub" data-i18n="beta_sub" style="margin-top:8px;">Request a free beta invite code (20 commands/day) or reserve early access to Fawri Pro.</p>
+          </div>
+          <form id="waitlist-form" class="beta-form">
+            <input id="wl-email" type="email" placeholder="you@example.com" required dir="ltr" />
+            <button class="btn primary lg" type="submit" data-i18n="beta_cta">Join Waitlist</button>
+          </form>
+          <p id="wl-msg" class="beta-msg" hidden></p>
         </div>
       </section>
     </main>
@@ -216,7 +229,7 @@
   </div>
 
   <div id="toasts" class="toasts"></div>
-  <script src="/static/scene.js?v=5"></script>
-  <script src="/static/app.js?v=5"></script>
+  <script src="/static/scene.js?v=7"></script>
+  <script src="/static/app.js?v=7"></script>
 </body>
 </html>

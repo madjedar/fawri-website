@@ -13,6 +13,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, AsyncIterator, Literal
 
+import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -275,6 +276,11 @@ class ReleaseCreate(BaseModel):
     is_latest: bool = False
 
 
+class WaitlistProxyRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=180)
+    note: str = Field(default="", max_length=300)
+
+
 class ReleasePatch(BaseModel):
     channel: Literal["stable", "beta"] | None = None
     external_url: str | None = Field(default=None, max_length=600)
@@ -341,6 +347,25 @@ def create_app(db_path: Path | None = None, releases_dir: Path | None = None) ->
     @app.get("/healthz")
     async def healthz() -> dict[str, bool]:
         return {"ok": True}
+
+    @app.post("/api/waitlist")
+    async def api_waitlist_proxy(req: WaitlistProxyRequest) -> dict[str, Any]:
+        cloud_url = os.environ.get("FAWRI_CLOUD_URL", "http://127.0.0.1:8900").strip().rstrip("/")
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                resp = await client.post(
+                    f"{cloud_url}/api/waitlist",
+                    json={"email": req.email.strip(), "source": "website", "note": req.note.strip()},
+                )
+        except httpx.HTTPError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Waitlist server is temporarily offline. Please try again soon.",
+            ) from exc
+        data = resp.json() if resp.headers.get("content-type", "").startswith("application/json") else {}
+        if resp.status_code >= 400:
+            raise HTTPException(status_code=resp.status_code, detail=str(data.get("detail") or "Request failed."))
+        return data
 
     @app.get("/")
     async def home() -> FileResponse:
