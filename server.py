@@ -350,7 +350,7 @@ def create_app(db_path: Path | None = None, releases_dir: Path | None = None) ->
 
     @app.post("/api/waitlist")
     async def api_waitlist_proxy(req: WaitlistProxyRequest) -> dict[str, Any]:
-        cloud_url = os.environ.get("FAWRI_CLOUD_URL", "http://127.0.0.1:8900").strip().rstrip("/")
+        cloud_url = os.environ.get("FAWRI_CLOUD_URL", "https://web-production-3257b4bf.up.railway.app").strip().rstrip("/")
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
                 resp = await client.post(
