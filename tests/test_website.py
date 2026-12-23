@@ -35,9 +35,14 @@ def test_home_and_no_model_name_leaks(isolated_env) -> None:
     assert "no-store" in resp.headers.get("cache-control", "")
 
     forbidden = re.compile(r"\b(gemini|groq|openrouter|whisper|gpt-oss|nemotron)\b", re.I)
-    for fname in ("index.html", "app.js", "scene.js"):
+    for fname in ("index.html", "app.js", "scene.js", "releases.json"):
         text = (PUBLIC_DIR / fname).read_text(encoding="utf-8")
         assert not forbidden.search(text), f"Leaked model/provider name in {fname}"
+
+    # Root-relative assets work both in Cloudflare Pages and local FastAPI
+    for asset_path in ("/styles.css", "/app.js", "/scene.js", "/releases.json"):
+        ar = client.get(asset_path)
+        assert ar.status_code == 200, f"Missing root asset {asset_path}"
 
 
 def test_release_crud_upload_and_download_counter(isolated_env) -> None:

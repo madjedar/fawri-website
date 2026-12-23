@@ -180,10 +180,21 @@ async function loadData() {
     const stats = await statsRes.json();
     const { releases = [] } = await relRes.json();
     adminProtected = !!stats.admin_protected;
+    const isGitHubManaged = stats.managed_via === "github";
+    document.getElementById("manage-btn").hidden = isGitHubManaged;
     document.getElementById("admin-token-row").hidden = !adminProtected;
 
     const latest = stats.latest;
     latestVersion = latest ? latest.version : null;
+
+    if (latest && latest.file_name) {
+      const s1Desc = document.querySelector('[data-i18n="s1_d"]');
+      if (s1Desc) {
+        s1Desc.innerHTML = lang === "ar"
+          ? `نزّل ملف <code>${esc(latest.file_name)}</code> أعلاه — تطبيق Windows مستقل بدون الحاجة لتثبيت Python.`
+          : `Grab <code>${esc(latest.file_name)}</code> above — a real standalone Windows app, no Python needed.`;
+      }
+    }
 
     const navDl = document.getElementById("nav-dl-btn");
     const heroDl = document.getElementById("hero-dl-btn");

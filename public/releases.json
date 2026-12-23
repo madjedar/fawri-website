@@ -1,0 +1,68 @@
+{
+  "releases": [
+    {
+      "version": "0.2.2",
+      "channel": "stable",
+      "os": "windows",
+      "file_name": "Fawri-Setup-v0.2.2.exe",
+      "external_url": "https://github.com/madjedar/fawri/releases/download/v0.2.2/Fawri-Setup-v0.2.2.exe",
+      "download_url": "https://github.com/madjedar/fawri/releases/download/v0.2.2/Fawri-Setup-v0.2.2.exe",
+      "size_bytes": 32301834,
+      "size_mb": 30.81,
+      "sha256": "ba22ada9d8a7aa7bf336ab4d4d044acef6cb8e74af6cb8b8fce6b407956b69ae",
+      "notes_en": "Cloud Voice now works on any PC (push-to-talk & Live Voice route securely through Fawri Cloud with no API key or .env needed), cleaner Beta modal without server URL exposure, and duplicate modal listener fix.",
+      "notes_ar": "الأوامر الصوتية (زر الميكروفون ووضع Live) تعمل الآن مباشرةً عبر خادم Fawri على أي حاسوب بدون أي مفتاح إضافي، وإخفاء رابط الخادم من نافذة Beta (يدخل المستخدم كود الدعوة والإيميل فقط).",
+      "release_date": "2026-12-23",
+      "downloads": 2,
+      "is_latest": true
+    },
+    {
+      "version": "0.2.1",
+      "channel": "stable",
+      "os": "windows",
+      "file_name": "Fawri-Setup-v0.2.1.exe",
+      "external_url": "https://github.com/madjedar/fawri/releases/download/v0.2.1/Fawri-Setup-v0.2.1.exe",
+      "download_url": "https://github.com/madjedar/fawri/releases/download/v0.2.1/Fawri-Setup-v0.2.1.exe",
+      "size_bytes": 32300339,
+      "size_mb": 30.8,
+      "sha256": "b1b951d10f135886ad019917e64a9fcfae87936f0a2c88486e68a78df0312fd2",
+      "notes_en": "Pre-connected directly to Fawri Cloud — click Beta, enter your invite code & email, and start immediately with live 20/day quota tracking and Pro Waitlist.",
+      "notes_ar": "متصل تلقائياً بالخادم السحابي — اضغط Beta وأدخل كود الدعوة وإيميلك فقط (بدون كتابة أي رابط أو ملف .env)، مع عدّاد مباشر للحصة اليومية وقائمة انتظار Pro.",
+      "release_date": "2026-12-23",
+      "downloads": 4,
+      "is_latest": false
+    },
+    {
+      "version": "0.2.0",
+      "channel": "stable",
+      "os": "windows",
+      "file_name": "Fawri-Setup-v0.2.0.exe",
+      "external_url": "https://github.com/madjedar/fawri/releases/download/v0.2.0/Fawri-Setup-v0.2.0.exe",
+      "download_url": "https://github.com/madjedar/fawri/releases/download/v0.2.0/Fawri-Setup-v0.2.0.exe",
+      "size_bytes": 32303827,
+      "size_mb": 30.81,
+      "sha256": "81e36cb094e9679dc223ae70959d5cfc1634ce07acef88f8d599316fee0df403",
+      "notes_en": "Standalone Windows installer with built-in Beta activation modal, daily quota counter (20 commands + 2 screenshots/day), and Pro Waitlist modal.",
+      "notes_ar": "مُثبّت Windows مستقل مع نافذة Beta مدمجة للتفعيل بكود الدعوة والإيميل، وعدّاد مباشر للحصة اليومية وبطاقة قائمة الانتظار لباقة Pro.",
+      "release_date": "2026-12-23",
+      "downloads": 3,
+      "is_latest": false
+    },
+    {
+      "version": "0.1.0",
+      "channel": "stable",
+      "os": "windows",
+      "file_name": "Fawri-Setup-v0.1.0.exe",
+      "external_url": "https://github.com/madjedar/fawri/releases/download/v0.1.0/Fawri-Setup-v0.1.0.exe",
+      "download_url": "https://github.com/madjedar/fawri/releases/download/v0.1.0/Fawri-Setup-v0.1.0.exe",
+      "size_bytes": 32292351,
+      "size_mb": 30.8,
+      "sha256": "2ec16e80b8331f57aefc51a8ed739fa236af91a7711f98179537db40cc6da441",
+      "notes_en": "First standalone Windows installer — floating Alt+Space bar, frosted pearl-silver glass UI, Arabic/English Live Voice, and 39 native Windows actions.",
+      "notes_ar": "أول مُثبّت Windows مستقل — شريط عائم عبر Alt+Space، واجهة زجاجية فضية ثلاثية الأبعاد، صوت مباشر بالعربية والإنجليزية، و39 أداة محلية.",
+      "release_date": "2026-12-22",
+      "downloads": 2,
+      "is_latest": false
+    }
+  ]
+}

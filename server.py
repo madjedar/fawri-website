@@ -343,6 +343,25 @@ def create_app(db_path: Path | None = None, releases_dir: Path | None = None) ->
 
     if PUBLIC_DIR.exists():
         app.mount("/static", StaticFiles(directory=str(PUBLIC_DIR)), name="static")
+        assets_dir = PUBLIC_DIR / "assets"
+        if assets_dir.exists():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    @app.get("/styles.css")
+    async def root_styles() -> FileResponse:
+        return FileResponse(PUBLIC_DIR / "styles.css", media_type="text/css")
+
+    @app.get("/app.js")
+    async def root_app_js() -> FileResponse:
+        return FileResponse(PUBLIC_DIR / "app.js", media_type="application/javascript")
+
+    @app.get("/scene.js")
+    async def root_scene_js() -> FileResponse:
+        return FileResponse(PUBLIC_DIR / "scene.js", media_type="application/javascript")
+
+    @app.get("/releases.json")
+    async def root_releases_json() -> FileResponse:
+        return FileResponse(PUBLIC_DIR / "releases.json", media_type="application/json")
 
     @app.get("/healthz")
     async def healthz() -> dict[str, bool]:

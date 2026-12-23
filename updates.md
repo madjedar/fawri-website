@@ -6,3 +6,4 @@
 - **2026-12-22**: Replaced raw source `.zip` (`0.57 MB`) with real standalone Windows installer `Fawri-Setup-v0.1.0.exe` (`30.8 MB`, PyInstaller + NSIS), updated `build_release.py` and 3-step install copy (EN/AR), and verified live download API.
 - **2026-12-23**: Added bilingual Pro Waitlist & Beta invite request section (`#beta`) and `POST /api/waitlist` proxy to `fawri-cloud`.
 - **2026-12-23**: Pointed default `FAWRI_CLOUD_URL` to live Railway deployment (`https://web-production-3257b4bf.up.railway.app`).
+- **2026-12-23**: Prepared for zero-cost Cloudflare Pages + Functions deployment (`public/releases.json`, `public/_headers`, `functions/api/*` proxying `/api/waitlist` to `fawri-cloud` and serving sanitized GitHub Releases metadata/downloads, root-relative asset paths, dynamic Step 1 filename, and hiding local `Manage` button on GitHub-managed deployments), plus Arabic `CLOUDFLARE_PAGES_DEPLOY.md`.
