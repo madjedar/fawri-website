@@ -12,7 +12,7 @@ from pathlib import Path
 from server import DB_PATH, RELEASES_DIR, ReleaseStore
 
 FAWRI_SRC = Path(os.environ.get("FAWRI_SRC_DIR") or (Path(__file__).resolve().parent.parent / "local-agent"))
-VERSION = os.environ.get("FAWRI_VERSION", "0.2.0")
+VERSION = os.environ.get("FAWRI_VERSION", "0.2.1")
 INSTALLER_NAME = f"Fawri-Setup-v{VERSION}.exe"
 
 
@@ -48,15 +48,15 @@ def build_and_register(*, rebuild: bool = False) -> None:
         size_bytes=len(raw),
         sha256=sha256,
         notes_en=(
-            "Fawri v0.2.0 — Standalone Windows Installer + Cloud Beta:\n"
-            "- New built-in Beta activation modal (invite code + email, no .env file needed)\n"
+            "Fawri v0.2.1 — Pre-connected Cloud Beta Installer:\n"
+            "- Built-in Beta activation connects directly to Fawri Cloud (just enter invite code & email — no URL or .env setup)\n"
             "- Live daily quota badge (20 commands/day + 2 screenshot checks/day) with unlimited local fast actions\n"
             "- Clean Pro Waitlist prompt when the daily beta quota finishes\n"
             "- Always-on floating quick bar (Alt+Space), Live Voice mode (AR/EN), and 39 native Windows tools"
         ),
         notes_ar=(
-            "إصدار Fawri v0.2.0 — مُثبّت Windows مستقل + التجربة السحابية:\n"
-            "- نافذة تفعيل مدمجة للتجربة المجانية (كود الدعوة + الإيميل بدون الحاجة لملف .env)\n"
+            "إصدار Fawri v0.2.1 — مُثبّت Windows مستقل ومتصل سحابياً جاهز:\n"
+            "- تفعيل التجربة المجانية متصل مباشرةً بالخادم السحابي (أدخل كود الدعوة والإيميل فقط بدون أي رابط أو ملف .env)\n"
             "- عدّاد مباشر للحصة اليومية (20 أمراً + 2 لقطة شاشة يومياً) مع استمرار الأوامر المحلية بلا حدود\n"
             "- بطاقة قائمة الانتظار لباقة Pro عند انتهاء الحصة اليومية\n"
             "- الشريط العائم المثبّت دائماً (Alt+Space)، الصوت المباشر (عربي/إنجليزي)، و39 أداة محلية للنظام"
