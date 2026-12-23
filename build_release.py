@@ -12,7 +12,7 @@ from pathlib import Path
 from server import DB_PATH, RELEASES_DIR, ReleaseStore
 
 FAWRI_SRC = Path(os.environ.get("FAWRI_SRC_DIR") or (Path(__file__).resolve().parent.parent / "local-agent"))
-VERSION = os.environ.get("FAWRI_VERSION", "0.2.1")
+VERSION = os.environ.get("FAWRI_VERSION", "0.2.2")
 INSTALLER_NAME = f"Fawri-Setup-v{VERSION}.exe"
 
 
@@ -48,18 +48,18 @@ def build_and_register(*, rebuild: bool = False) -> None:
         size_bytes=len(raw),
         sha256=sha256,
         notes_en=(
-            "Fawri v0.2.1 — Pre-connected Cloud Beta Installer:\n"
-            "- Built-in Beta activation connects directly to Fawri Cloud (just enter invite code & email — no URL or .env setup)\n"
-            "- Live daily quota badge (20 commands/day + 2 screenshot checks/day) with unlimited local fast actions\n"
-            "- Clean Pro Waitlist prompt when the daily beta quota finishes\n"
-            "- Always-on floating quick bar (Alt+Space), Live Voice mode (AR/EN), and 39 native Windows tools"
+            "Fawri v0.2.2 — Cloud Voice + Cleaner Beta Experience:\n"
+            "- Voice commands (Mic & Live mode) now work directly through Fawri Cloud on any PC — no Groq key required\n"
+            "- Simplified Beta modal: only invite code & email (no server URL shown)\n"
+            "- Live daily quota badge (20 commands/day + 2 screenshots/day) + Pro Waitlist modal\n"
+            "- Always-on floating quick bar (Alt+Space) and 39 native Windows tools"
         ),
         notes_ar=(
-            "إصدار Fawri v0.2.1 — مُثبّت Windows مستقل ومتصل سحابياً جاهز:\n"
-            "- تفعيل التجربة المجانية متصل مباشرةً بالخادم السحابي (أدخل كود الدعوة والإيميل فقط بدون أي رابط أو ملف .env)\n"
-            "- عدّاد مباشر للحصة اليومية (20 أمراً + 2 لقطة شاشة يومياً) مع استمرار الأوامر المحلية بلا حدود\n"
-            "- بطاقة قائمة الانتظار لباقة Pro عند انتهاء الحصة اليومية\n"
-            "- الشريط العائم المثبّت دائماً (Alt+Space)، الصوت المباشر (عربي/إنجليزي)، و39 أداة محلية للنظام"
+            "إصدار Fawri v0.2.2 — دعم الصوت السحابي وتجربة Beta أنظف:\n"
+            "- الأوامر الصوتية (الميكروفون ووضع Live) تعمل الآن مباشرة عبر خادم Fawri على أي حاسوب بدون أي مفتاح إضافي\n"
+            "- تبسيط نافذة Beta: إدخال كود الدعوة والإيميل فقط بدون إظهار رابط الخادم\n"
+            "- عدّاد مباشر للحصة اليومية (20 أمراً + 2 لقطة شاشة يومياً) وقائمة انتظار باقة Pro\n"
+            "- الشريط العائم المثبّت دائماً (Alt+Space) و39 أداة محلية للنظام"
         ),
         release_date=date.today().isoformat(),
         is_latest=True,
